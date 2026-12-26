@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A four-week pilot for change impact</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p><a href="index.html">Blast Radius results</a></p>
+  <h1>A four-week pilot for change impact</h1>
+  <p class="lead">How I would test this with one customer team. It is a proposal. No customer has run it, and every target below would be agreed with them first.</p>
+
+  <h2>The question to answer</h2>
+  <p>Before a change is approved, can the team see everything it touches, including links that only exist at runtime?</p>
+
+  <h2>Week by week</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+    <thead><tr><th>Week</th><th>What happens</th><th>Who is needed</th><th>What the customer gets</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Choose one process and ten past changes, including two that caused a surprise. Agree what counts as a missed dependency.</td><td>Process owner, one ABAP developer</td><td>A signed-off list of ten changes and their known effects</td></tr>
+      <tr><td>2</td><td>Run each change without showing the known effects. A developer marks every result right, wrong or new.</td><td>ABAP developer, about four hours</td><td>A score on their own code</td></tr>
+      <tr><td>3</td><td>Use it on changes that are about to be built. Sit with the people using it and write down where they stop trusting it.</td><td>Three to five users</td><td>Impact notes attached to real tickets</td></tr>
+      <tr><td>4</td><td>Compare with the week 1 agreement and decide together: stop, fix or extend.</td><td>Process owner, IT lead</td><td>A one-page decision with the numbers</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>When I would recommend stopping</h2>
+  <ul>
+    <li>It misses a dependency the team already knew was critical, and we can't explain why.</li>
+    <li>Checking its answers takes the developer longer than doing the analysis by hand.</li>
+    <li>Nobody opens it in week 3 without being asked.</li>
+  </ul>
+
+  <h2>Questions I would ask on day one</h2>
+  <ul>
+    <li>Which change in the last year broke something nobody expected?</li>
+    <li>Who gets the call when that happens?</li>
+    <li>Which class or program names are kept in configuration tables? In my test, a name stored in settings was the one link the agent missed.</li>
+  </ul>
+</main>
+<footer>Written by <a href="https://github.com/MontassarBenMesmia">Montassar Ben Mesmia</a>. An independent project.</footer>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "id": "bridge",
+  "answer": {
+    "links": [],
+    "cannotTell": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444,
+        "reason": "The class name comes from the repo's serialized metadata (is_metadata-class, stored at line 430), which is supplied from outside this code base; a 26-character ZCL_ABAPGIT_ names fits, and nothing here shows that file holds the bridge name."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 451,
+        "reason": "Same dynamic name as line 444 (lv_class_name from the external repo metadata), created in the non-metadata branch, so the bridge would be created if the stored name were ZCL_ABAPGIT_OBJECTS_BRIDGE."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS_BRIDGE",
+        "line": 102,
+        "reason": "lv_plugin_class is a clsname read from the database table SEOMETAREL (refclsname LIKE 'ZCL_ABAPGITP_OBJECT%') and the bridge is a valid public, non-abstract class name, but this code base does not show it is registered there."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS_BRIDGE",
+        "line": 128,
+        "reason": "The generic-plugin loop creates lv_plugin_class from the same external SEOMETAREL rows, so the bridge could be instantiated here if such a registration existed."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS_BRIDGE",
+        "line": 63,
+        "reason": "mo_plugin is created from ls_objtype_map-plugin_class, which is filled only from the SEOMETAREL-driven loops at lines 102 and 128, so it inherits the same external-data possibility."
+      }
+    ]
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 19,
+  "seconds": 52,
+  "listPriceUsd": 0.018602350000000004
+}

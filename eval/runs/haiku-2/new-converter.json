@@ -1,0 +1,22 @@
+{
+  "id": "new-converter",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_EXCEL_CONVERTER",
+        "line": 970,
+        "reason": "CREATE OBJECT TYPE (ls_impkey-clsname) instantiates every instantiable implementer of ZIF_EXCEL_CONVERTER and its concrete subclasses found by SEO_CLASS_GET_ALL_SUBS, so the non-abstract subclass ZCL_GRID_EXPORT of ZCL_EXCEL_CONVERTER_ALV is created by its name from the system's class data."
+      },
+      {
+        "object": "ZCL_EXCEL_CONVERTER",
+        "line": 908,
+        "reason": "CREATE OBJECT lo_if TYPE (ls_types-clsname) takes its name from wt_objects, which is filled from the same list at line 970, so ZCL_GRID_EXPORT is created here when its get_supported_class returns a non-empty class matching the io_object's type (the target would be added whenever that condition holds)."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 24,
+  "seconds": 37,
+  "listPriceUsd": 0.008345330000000001
+}

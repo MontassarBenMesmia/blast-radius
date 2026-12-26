@@ -19,6 +19,15 @@ test("a citation that is not a dynamic call is rejected", () => {
   assert.equal(out.rejected.length, 2);
 });
 
+test("extra detail beside the object name is accepted, a different object is not", () => {
+  const out = gate(map, "ZCL_JOB", {
+    links: [claim("ZCL_RUNNER (src/zcl_runner.clas.abap)", 10), claim("src/zcl_runner.clas.abap", 10), claim("ZCL_RUNNER_2", 10)],
+    cannotTell: [],
+  });
+  assert.deepEqual(out.links.map((l) => l.object), ["ZCL_RUNNER", "ZCL_RUNNER"]);
+  assert.equal(out.rejected.length, 1);
+});
+
 test("a call whose quoted name is another class is rejected", () => {
   const out = gate(map, "ZCL_OTHER", { links: [claim("ZCL_QUOTED", 7)], cannotTell: [] });
   assert.match(out.rejected[0].problem, /ZCL_JOB/);

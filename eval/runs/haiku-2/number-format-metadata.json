@@ -1,0 +1,17 @@
+{
+  "id": "number-format-metadata",
+  "answer": {
+    "links": [],
+    "cannotTell": [
+      {
+        "object": "ZCL_EXCEL_READER_2007 (src/zcl_excel_reader_2007.clas.locals_imp.abap, local class lcl_alternate_zip_archive)",
+        "line": 102,
+        "reason": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class) would instantiate ZCL_EXCEL_STYLE_NUMBER_FORMAT if a caller passes its name, since the target is a public, instantiable class and alternate_zip is a generic REF TO object, but the name comes from the caller's i_use_alternate_zip parameter and nothing in this code base shows that it is ever set to the target."
+      }
+    ]
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 18,
+  "seconds": 22,
+  "listPriceUsd": 0.006700160000000001
+}

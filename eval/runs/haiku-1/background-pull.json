@@ -1,0 +1,32 @@
+{
+  "id": "background-pull",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_BACKGROUND",
+        "line": 175,
+        "reason": "CREATE OBJECT li_background TYPE (<ls_list>-method) instantiates a class named by the stored background job's method field, which the settings form can set to ZCL_ABAPGIT_BACKGROUND_PULL, a public creatable class implementing ZIF_ABAPGIT_BACKGROUND."
+      },
+      {
+        "object": "ZCL_ABAPGIT_BACKGROUND",
+        "line": 128,
+        "reason": "CALL METHOD (<ls_method>-class)=>zif_abapgit_background~get_description runs on every implementer returned by list_methods, and the pull class is one of those implementers (found via SEO_INTERFACE_IMPLEM_GET_ALL in the developer path)."
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_SETT_BCKG",
+        "line": 275,
+        "reason": "CALL METHOD (ls_per-method)=>zif_abapgit_background~get_settings runs on the method value from the form, whose radio options are built from list_methods with iv_value = ls_method-class, so the user can select ZCL_ABAPGIT_BACKGROUND_PULL (27 characters, within the 30-character class name limit)."
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_SETT_BCKG",
+        "line": 212,
+        "reason": "CALL METHOD (ls_per-method)=>zif_abapgit_background~get_settings runs on the persisted method value, which was saved from the same form options and so can be ZCL_ABAPGIT_BACKGROUND_PULL."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 13,
+  "seconds": 23,
+  "listPriceUsd": 0.01142749
+}

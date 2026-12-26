@@ -1,0 +1,11 @@
+{
+  "id": "version-setting",
+  "answer": {
+    "links": [],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 9,
+  "seconds": 15,
+  "listPriceUsd": 0.00966793
+}

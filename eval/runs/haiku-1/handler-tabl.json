@@ -1,0 +1,37 @@
+{
+  "id": "handler-tabl",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444,
+        "reason": "CREATE OBJECT ri_obj TYPE (lv_class_name) builds the name via class_name() as 'ZCL_ABAPGIT_OBJECT_' + obj_type, which is ZCL_ABAPGIT_OBJECT_TABL when obj_type is TABL."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 451,
+        "reason": "Same name construction as line 444 (class_name() gives ZCL_ABAPGIT_OBJECT_TABL for TABL), used in the non-I18N branch of the factory."
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+        "line": 364,
+        "reason": "CREATE OBJECT li_object TYPE (lv_class) uses lv_class = 'ZCL_ABAPGIT_OBJECT_' && obj_type for every supported type in the loop, so TABL yields ZCL_ABAPGIT_OBJECT_TABL and the object is instantiated."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 283,
+        "reason": "CALL METHOD (lv_class)=>('ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT') calls a static method on ZCL_ABAPGIT_OBJECT_ + cs_item-obj_type, which is the target when the type is TABL."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 317,
+        "reason": "CALL METHOD (lv_class)=>('ZIF_ABAPGIT_OBJECT~MAP_OBJECT_TO_FILENAME') calls a static method on ZCL_ABAPGIT_OBJECT_ + is_item-obj_type, which is the target when the type is TABL."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 17,
+  "seconds": 23,
+  "listPriceUsd": 0.012282169999999999
+}

@@ -1,0 +1,17 @@
+{
+  "id": "comparator-tabl",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS_COMPARE",
+        "line": 46,
+        "reason": "The name is built at line 38 as 'ZCL_ABAPGIT_OBJECT_' + is_item-obj_type + '_COMPAR', so for a TABL item it is ZCL_ABAPGIT_OBJECT_TABL_COMPAR (29 characters, within seoclsname's 30), and the class is public and instantiable with a constructor taking is_item. In merged mode the name is prefixed with \\PROGRAM=sy-repid\\CLASS=, which still resolves to this class inside the merged program."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 9,
+  "seconds": 20,
+  "listPriceUsd": 0.0101603
+}

@@ -1,0 +1,876 @@
+{
+ "run": "haiku-1",
+ "questions": [
+  {
+   "id": "handler-tabl",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_OBJECT_TABL",
+   "newClass": null,
+   "why": "The class name is built as 'ZCL_ABAPGIT_OBJECT_' plus the four-letter object type.",
+   "truth": [
+    "ZCL_ABAPGIT_OBJECTS",
+    "ZCL_ABAPGIT_FILENAME_LOGIC",
+    "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO"
+   ],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_OBJECTS",
+     "reason": "CREATE OBJECT ri_obj TYPE (lv_class_name) builds the name via class_name() as 'ZCL_ABAPGIT_OBJECT_' + obj_type, which is ZCL_ABAPGIT_OBJECT_TABL when obj_type is TABL.",
+     "code": "CREATE OBJECT ri_obj TYPE (lv_class_name) EXPORTING is_item = is_item iv_language = io_i18n_params->ms_params- ...",
+     "place": "zcl_abapgit_objects.clas.abap, line 444",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/zcl_abapgit_objects.clas.abap#L444"
+    },
+    {
+     "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+     "reason": "CREATE OBJECT li_object TYPE (lv_class) uses lv_class = 'ZCL_ABAPGIT_OBJECT_' && obj_type for every supported type in the loop, so TABL yields ZCL_ABAPGIT_OBJECT_TABL and the object is instantiated.",
+     "code": "CREATE OBJECT li_object TYPE (lv_class) EXPORTING is_item = ls_item iv_language = sy-langu.",
+     "place": "zcl_abapgit_gui_page_debuginfo.clas.abap, line 364",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/ui/pages/zcl_abapgit_gui_page_debuginfo.clas.abap#L364"
+    },
+    {
+     "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+     "reason": "CALL METHOD (lv_class)=>('ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT') calls a static method on ZCL_ABAPGIT_OBJECT_ + cs_item-obj_type, which is the target when the type is TABL.",
+     "code": "CALL METHOD (lv_class)=>('ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT') EXPORTING iv_item_part_of_filename = iv_ ...",
+     "place": "zcl_abapgit_filename_logic.clas.abap, line 283",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/core/zcl_abapgit_filename_logic.clas.abap#L283"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "handler-clas",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_OBJECT_CLAS",
+   "newClass": null,
+   "why": "The class name is built as 'ZCL_ABAPGIT_OBJECT_' plus the four-letter object type. ZCL_ABAPGIT_SERVICES_REPO only compares the name as text.",
+   "truth": [
+    "ZCL_ABAPGIT_OBJECTS",
+    "ZCL_ABAPGIT_FILENAME_LOGIC",
+    "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO"
+   ],
+   "unsureTruth": [],
+   "text": [
+    "ZCL_ABAPGIT_OO_SERIALIZER",
+    "ZCL_ABAPGIT_SERVICES_REPO"
+   ],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_OBJECTS",
+     "reason": "The name is built by class_name() as 'ZCL_ABAPGIT_OBJECT_' plus the object type, so type CLAS yields ZCL_ABAPGIT_OBJECT_CLAS, which is public and creatable, and CREATE OBJECT TYPE then instantiates it.",
+     "code": "CREATE OBJECT ri_obj TYPE (lv_class_name) EXPORTING is_item = is_item iv_language = io_i18n_params->ms_params- ...",
+     "place": "zcl_abapgit_objects.clas.abap, line 444",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/zcl_abapgit_objects.clas.abap#L444"
+    },
+    {
+     "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+     "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' && cs_item-obj_type, and the type comes from the file name's type part, so a *.clas.abap file gives ZCL_ABAPGIT_OBJECT_CLAS and CALL METHOD runs its static MAP_FILENAME_TO_OBJECT.",
+     "code": "CALL METHOD (lv_class)=>('ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT') EXPORTING iv_item_part_of_filename = iv_ ...",
+     "place": "zcl_abapgit_filename_logic.clas.abap, line 283",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/core/zcl_abapgit_filename_logic.clas.abap#L283"
+    },
+    {
+     "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+     "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' plus each type from supported_list_details, which includes CLAS (the page also defaults its type to 'CLAS'), so CREATE OBJECT TYPE instantiates the target for that type.",
+     "code": "CREATE OBJECT li_object TYPE (lv_class) EXPORTING is_item = ls_item iv_language = sy-langu.",
+     "place": "zcl_abapgit_gui_page_debuginfo.clas.abap, line 364",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/ui/pages/zcl_abapgit_gui_page_debuginfo.clas.abap#L364"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "handler-dtel",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_OBJECT_DTEL",
+   "newClass": null,
+   "why": "The class name is built as 'ZCL_ABAPGIT_OBJECT_' plus the four-letter object type.",
+   "truth": [
+    "ZCL_ABAPGIT_OBJECTS",
+    "ZCL_ABAPGIT_FILENAME_LOGIC",
+    "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO"
+   ],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_OBJECTS",
+     "reason": "CREATE OBJECT TYPE (lv_class_name) builds the name from class_name() as 'ZCL_ABAPGIT_OBJECT_' plus the item type, so a DTEL item yields exactly ZCL_ABAPGIT_OBJECT_DTEL (in merged mode it becomes a \\PROGRAM=...\\CLASS= qualified name of the same class).",
+     "code": "CREATE OBJECT ri_obj TYPE (lv_class_name) EXPORTING is_item = is_item iv_language = io_i18n_params->ms_params- ...",
+     "place": "zcl_abapgit_objects.clas.abap, line 444",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/zcl_abapgit_objects.clas.abap#L444"
+    },
+    {
+     "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+     "reason": "CREATE OBJECT TYPE (lv_class) uses 'ZCL_ABAPGIT_OBJECT_' && ls_details-obj_type for every type in supported_list_details, which includes DTEL, so the target is instantiated with a test item.",
+     "code": "CREATE OBJECT li_object TYPE (lv_class) EXPORTING is_item = ls_item iv_language = sy-langu.",
+     "place": "zcl_abapgit_gui_page_debuginfo.clas.abap, line 364",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/ui/pages/zcl_abapgit_gui_page_debuginfo.clas.abap#L364"
+    },
+    {
+     "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+     "reason": "CALL METHOD (lv_class)=>('ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT') with lv_class = 'ZCL_ABAPGIT_OBJECT_' && cs_item-obj_type calls a method on the target when the type parsed from a file name is DTEL.",
+     "code": "CALL METHOD (lv_class)=>('ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT') EXPORTING iv_item_part_of_filename = iv_ ...",
+     "place": "zcl_abapgit_filename_logic.clas.abap, line 283",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/core/zcl_abapgit_filename_logic.clas.abap#L283"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "handler-chko",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_OBJECT_CHKO",
+   "newClass": null,
+   "why": "The class name is built as 'ZCL_ABAPGIT_OBJECT_' plus the four-letter object type.",
+   "truth": [
+    "ZCL_ABAPGIT_OBJECTS",
+    "ZCL_ABAPGIT_FILENAME_LOGIC",
+    "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO"
+   ],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_OBJECTS",
+     "reason": "The class name is built as 'ZCL_ABAPGIT_OBJECT_' plus the item's obj_type (class_name method), so an item of type CHKO makes CREATE OBJECT ri_obj TYPE (lv_class_name) instantiate ZCL_ABAPGIT_OBJECT_CHKO, and CHKO is registered as a supported AFF type.",
+     "code": "CREATE OBJECT ri_obj TYPE (lv_class_name) EXPORTING is_item = is_item iv_language = io_i18n_params->ms_params- ...",
+     "place": "zcl_abapgit_objects.clas.abap, line 444",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/zcl_abapgit_objects.clas.abap#L444"
+    },
+    {
+     "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+     "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' && cs_item-obj_type, and cs_item-obj_type comes from the file name suffix, so a '.chko' file leads to a dynamic call of the static method ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT on ZCL_ABAPGIT_OBJECT_CHKO, which is a concrete, creatable class inheriting from the common AFF handler.",
+     "code": "CALL METHOD (lv_class)=>('ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT') EXPORTING iv_item_part_of_filename = iv_ ...",
+     "place": "zcl_abapgit_filename_logic.clas.abap, line 283",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/core/zcl_abapgit_filename_logic.clas.abap#L283"
+    },
+    {
+     "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+     "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' && ls_details-obj_type over the list from supported_list_details, which includes registered AFF types such as CHKO, so rendering the debug info page creates ZCL_ABAPGIT_OBJECT_CHKO with a test item (this assumes the system's object table returns CHKO).",
+     "code": "CREATE OBJECT li_object TYPE (lv_class) EXPORTING is_item = ls_item iv_language = sy-langu.",
+     "place": "zcl_abapgit_gui_page_debuginfo.clas.abap, line 364",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/ui/pages/zcl_abapgit_gui_page_debuginfo.clas.abap#L364"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "comparator-tabl",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_OBJECT_TABL_COMPAR",
+   "newClass": null,
+   "why": "Prefix plus type plus '_COMPAR'. The handler sites add four letters only.",
+   "truth": [
+    "ZCL_ABAPGIT_OBJECTS_COMPARE"
+   ],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_OBJECTS_COMPARE",
+     "reason": "get_comparator builds the name 'ZCL_ABAPGIT_OBJECT_' + is_item-obj_type + '_COMPAR' (line 38), so for obj_type TABL it is exactly ZCL_ABAPGIT_OBJECT_TABL_COMPAR, which implements zif_abapgit_comparator and has a constructor taking is_item, so CREATE OBJECT ri_comparator TYPE (lv_class_name) instantiates the target; the merged-build prefix at line 42 wraps the same name in \\PROGRAM=...\\CLASS=..., which still names the target.",
+     "code": "CREATE OBJECT ri_comparator TYPE (lv_class_name) EXPORTING is_item = is_item.",
+     "place": "zcl_abapgit_objects_compare.clas.abap, line 46",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/core/zcl_abapgit_objects_compare.clas.abap#L46"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "lookalike-tabl-ddl",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_OBJECT_TABL_DDL",
+   "newClass": null,
+   "why": "Looks like a handler, but TABL_DDL is not a four-letter type.",
+   "truth": [],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [],
+   "unsure": []
+  },
+  {
+   "id": "lookalike-common-aff",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_OBJECT_COMMON_AFF",
+   "newClass": null,
+   "why": "Abstract parent class. The name cannot be built from a four-letter type.",
+   "truth": [],
+   "unsureTruth": [],
+   "text": [
+    "ZCL_ABAPGIT_OBJECT_APLO",
+    "ZCL_ABAPGIT_OBJECT_BGQC",
+    "ZCL_ABAPGIT_OBJECT_CDBO",
+    "ZCL_ABAPGIT_OBJECT_CHKC",
+    "ZCL_ABAPGIT_OBJECT_CHKO",
+    "ZCL_ABAPGIT_OBJECT_CHKV",
+    "ZCL_ABAPGIT_OBJECT_COTA",
+    "ZCL_ABAPGIT_OBJECT_DESD",
+    "ZCL_ABAPGIT_OBJECT_DRAS",
+    "ZCL_ABAPGIT_OBJECT_DRTY",
+    "ZCL_ABAPGIT_OBJECT_DSFD",
+    "ZCL_ABAPGIT_OBJECT_DSFI",
+    "ZCL_ABAPGIT_OBJECT_DTEB",
+    "ZCL_ABAPGIT_OBJECT_DTIX",
+    "ZCL_ABAPGIT_OBJECT_DTSC",
+    "ZCL_ABAPGIT_OBJECT_EEEC",
+    "ZCL_ABAPGIT_OBJECT_EVTB",
+    "ZCL_ABAPGIT_OBJECT_GSMP",
+    "ZCL_ABAPGIT_OBJECT_NONT",
+    "ZCL_ABAPGIT_OBJECT_RONT",
+    "ZCL_ABAPGIT_OBJECT_SAJC",
+    "ZCL_ABAPGIT_OBJECT_SAJT",
+    "ZCL_ABAPGIT_OBJECT_SMBC",
+    "ZCL_ABAPGIT_OBJECT_SWCR",
+    "ZCL_ABAPGIT_OBJECT_UIAD",
+    "ZCL_ABAPGIT_OBJECT_UIPG",
+    "ZCL_ABAPGIT_OBJECT_UIST"
+   ],
+   "map": [
+    "ZCL_ABAPGIT_OBJECT_APLO",
+    "ZCL_ABAPGIT_OBJECT_BGQC",
+    "ZCL_ABAPGIT_OBJECT_CDBO",
+    "ZCL_ABAPGIT_OBJECT_CHKC",
+    "ZCL_ABAPGIT_OBJECT_CHKO",
+    "ZCL_ABAPGIT_OBJECT_CHKV",
+    "ZCL_ABAPGIT_OBJECT_COTA",
+    "ZCL_ABAPGIT_OBJECT_DESD",
+    "ZCL_ABAPGIT_OBJECT_DRAS",
+    "ZCL_ABAPGIT_OBJECT_DRTY",
+    "ZCL_ABAPGIT_OBJECT_DSFD",
+    "ZCL_ABAPGIT_OBJECT_DSFI",
+    "ZCL_ABAPGIT_OBJECT_DTEB",
+    "ZCL_ABAPGIT_OBJECT_DTIX",
+    "ZCL_ABAPGIT_OBJECT_DTSC",
+    "ZCL_ABAPGIT_OBJECT_EEEC",
+    "ZCL_ABAPGIT_OBJECT_EVTB",
+    "ZCL_ABAPGIT_OBJECT_GSMP",
+    "ZCL_ABAPGIT_OBJECT_NONT",
+    "ZCL_ABAPGIT_OBJECT_RONT",
+    "ZCL_ABAPGIT_OBJECT_SAJC",
+    "ZCL_ABAPGIT_OBJECT_SAJT",
+    "ZCL_ABAPGIT_OBJECT_SMBC",
+    "ZCL_ABAPGIT_OBJECT_SWCR",
+    "ZCL_ABAPGIT_OBJECT_UIAD",
+    "ZCL_ABAPGIT_OBJECT_UIPG",
+    "ZCL_ABAPGIT_OBJECT_UIST"
+   ],
+   "links": [],
+   "unsure": []
+  },
+  {
+   "id": "lookalike-saxx-super",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_OBJECT_SAXX_SUPER",
+   "newClass": null,
+   "why": "Abstract parent class. It contains dynamic calls but is not the target of one.",
+   "truth": [],
+   "unsureTruth": [],
+   "text": [
+    "ZCL_ABAPGIT_OBJECT_SAMC",
+    "ZCL_ABAPGIT_OBJECT_SAPC"
+   ],
+   "map": [
+    "ZCL_ABAPGIT_OBJECT_SAMC",
+    "ZCL_ABAPGIT_OBJECT_SAPC"
+   ],
+   "links": [],
+   "unsure": []
+  },
+  {
+   "id": "lookalike-enho-hook",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_OBJECT_ENHO_HOOK",
+   "newClass": null,
+   "why": "Created by ordinary code only.",
+   "truth": [],
+   "unsureTruth": [],
+   "text": [
+    "ZCL_ABAPGIT_OBJECT_ENHO"
+   ],
+   "map": [
+    "ZCL_ABAPGIT_OBJECT_ENHO"
+   ],
+   "links": [],
+   "unsure": []
+  },
+  {
+   "id": "background-pull",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_BACKGROUND_PULL",
+   "newClass": null,
+   "why": "Found as an implementer of ZIF_ABAPGIT_BACKGROUND, saved as a setting, then created by name.",
+   "truth": [
+    "ZCL_ABAPGIT_BACKGROUND",
+    "ZCL_ABAPGIT_GUI_PAGE_SETT_BCKG"
+   ],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_BACKGROUND",
+     "reason": "CREATE OBJECT li_background TYPE (<ls_list>-method) instantiates a class named by the stored background job's method field, which the settings form can set to ZCL_ABAPGIT_BACKGROUND_PULL, a public creatable class implementing ZIF_ABAPGIT_BACKGROUND.",
+     "code": "CREATE OBJECT li_background TYPE (<ls_list>-method).",
+     "place": "zcl_abapgit_background.clas.abap, line 175",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/background/zcl_abapgit_background.clas.abap#L175"
+    },
+    {
+     "object": "ZCL_ABAPGIT_GUI_PAGE_SETT_BCKG",
+     "reason": "CALL METHOD (ls_per-method)=>zif_abapgit_background~get_settings runs on the method value from the form, whose radio options are built from list_methods with iv_value = ls_method-class, so the user can select ZCL_ABAPGIT_BACKGROUND_PULL (27 characters, within the 30-character class name limit).",
+     "code": "CALL METHOD (ls_per-method)=>zif_abapgit_background~get_settings CHANGING ct_settings = lt_settings.",
+     "place": "zcl_abapgit_gui_page_sett_bckg.clas.abap, line 275",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/ui/pages/sett/zcl_abapgit_gui_page_sett_bckg.clas.abap#L275"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "bridge",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_OBJECTS_BRIDGE",
+   "newClass": null,
+   "why": "Created by ordinary code only.",
+   "truth": [],
+   "unsureTruth": [],
+   "text": [
+    "ZCL_ABAPGIT_FILENAME_LOGIC",
+    "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+    "ZCL_ABAPGIT_OBJECTS"
+   ],
+   "map": [
+    "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+    "ZCL_ABAPGIT_OBJECTS"
+   ],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_OBJECTS",
+     "reason": "CREATE OBJECT TYPE (lv_class_name) takes its name from ls_obj_serializer_map-metadata-class or is_metadata-class, which is the SERIALIZER attribute read from the repository's XML file (zcl_abapgit_xml line 110), so a crafted file can name ZCL_ABAPGIT_OBJECTS_BRIDGE; the name is a valid 26-character class name and nothing here rejects it, but the merged-build prefix (line 439) would stop it from resolving there.",
+     "code": "CREATE OBJECT ri_obj TYPE (lv_class_name) EXPORTING is_item = is_item iv_language = io_i18n_params->ms_params- ...",
+     "place": "zcl_abapgit_objects.clas.abap, line 444",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/zcl_abapgit_objects.clas.abap#L444"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "version-setting",
+   "corpus": "abapgit",
+   "target": "ZIF_ABAPGIT_VERSION",
+   "newClass": null,
+   "why": "Named in .abapgit.xml as VERSION_CONSTANT.",
+   "truth": [
+    "ZCL_ABAPGIT_VERSION"
+   ],
+   "unsureTruth": [],
+   "text": [
+    "ZCL_ABAPGIT_GUI_PAGE",
+    "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+    "ZCL_ABAPGIT_HTTP",
+    "ZCL_ABAPGIT_XML",
+    "ZCL_ABAPGIT_XML_OUTPUT"
+   ],
+   "map": [
+    "ZCL_ABAPGIT_GUI_PAGE",
+    "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+    "ZCL_ABAPGIT_HTTP",
+    "ZCL_ABAPGIT_XML",
+    "ZCL_ABAPGIT_XML_OUTPUT"
+   ],
+   "links": [],
+   "unsure": []
+  },
+  {
+   "id": "converter-result-wd",
+   "corpus": "abap2xlsx",
+   "target": "ZCL_EXCEL_CONVERTER_RESULT_WD",
+   "newClass": null,
+   "why": "Found by listing every instantiable class that implements or inherits ZIF_EXCEL_CONVERTER.",
+   "truth": [
+    "ZCL_EXCEL_CONVERTER"
+   ],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_EXCEL_CONVERTER",
+     "reason": "CREATE OBJECT lo_if TYPE (ls_types-clsname) instantiates the class name taken from wt_objects, and get_alv_converters adds ZCL_EXCEL_CONVERTER_RESULT_WD there because it is an instantiable subclass of ZCL_EXCEL_CONVERTER_ALV (which implements ZIF_EXCEL_CONVERTER) whose get_supported_class returns CL_SALV_WD_RESULT_DATA_TABLE.",
+     "code": "CREATE OBJECT lo_if TYPE (ls_types-clsname).",
+     "place": "zcl_excel_converter.clas.abap, line 908",
+     "url": "https://github.com/abap2xlsx/abap2xlsx/blob/ec592a416f3876d96f9d815f6478cce267297d16/src/not_cloud/zcl_excel_converter.clas.abap#L908"
+    }
+   ],
+   "unsure": [
+    {
+     "object": "ZCL_EXCEL_READER_2007",
+     "reason": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class) creates any class into a REF TO object, so the target would fit, but the name comes from the caller-supplied i_use_alternate_zip parameter of the public load_file/load methods and nothing in this code base sets it to the target.",
+     "code": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class).",
+     "place": "zcl_excel_reader_2007.clas.locals_imp.abap, line 102",
+     "url": "https://github.com/abap2xlsx/abap2xlsx/blob/ec592a416f3876d96f9d815f6478cce267297d16/src/zcl_excel_reader_2007.clas.locals_imp.abap#L102"
+    }
+   ]
+  },
+  {
+   "id": "converter-alv-grid",
+   "corpus": "abap2xlsx",
+   "target": "ZCL_EXCEL_CONVERTER_ALV_GRID",
+   "newClass": null,
+   "why": "Found by listing every instantiable class that implements or inherits ZIF_EXCEL_CONVERTER.",
+   "truth": [
+    "ZCL_EXCEL_CONVERTER"
+   ],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_EXCEL_CONVERTER",
+     "reason": "CREATE OBJECT ... TYPE (ls_impkey-clsname) instantiates every instantiable implementer of ZIF_EXCEL_CONVERTER found via SEO_INTERFACE_IMPLEM_GET_ALL and get_subclasses, and ZCL_EXCEL_CONVERTER_ALV_GRID is a public, instantiable subclass of ZCL_EXCEL_CONVERTER_ALV that implements that interface, so its name is in that list.",
+     "code": "CREATE OBJECT lr_implementation TYPE (ls_impkey-clsname).",
+     "place": "zcl_excel_converter.clas.abap, line 970",
+     "url": "https://github.com/abap2xlsx/abap2xlsx/blob/ec592a416f3876d96f9d815f6478cce267297d16/src/not_cloud/zcl_excel_converter.clas.abap#L970"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "converter-alv-abstract",
+   "corpus": "abap2xlsx",
+   "target": "ZCL_EXCEL_CONVERTER_ALV",
+   "newClass": null,
+   "why": "Abstract, so the list skips it.",
+   "truth": [],
+   "unsureTruth": [],
+   "text": [
+    "ZCL_EXCEL_CONVERTER_ALV_GRID",
+    "ZCL_EXCEL_CONVERTER_RESULT",
+    "ZCL_EXCEL_CONVERTER_SALV_TABLE"
+   ],
+   "map": [
+    "ZCL_EXCEL_CONVERTER_ALV_GRID",
+    "ZCL_EXCEL_CONVERTER_RESULT",
+    "ZCL_EXCEL_CONVERTER_SALV_TABLE"
+   ],
+   "links": [],
+   "unsure": []
+  },
+  {
+   "id": "converter-result-abstract",
+   "corpus": "abap2xlsx",
+   "target": "ZCL_EXCEL_CONVERTER_RESULT",
+   "newClass": null,
+   "why": "Abstract, so the list skips it.",
+   "truth": [],
+   "unsureTruth": [],
+   "text": [
+    "ZCL_EXCEL_CONVERTER_RESULT_EX",
+    "ZCL_EXCEL_CONVERTER_RESULT_WD"
+   ],
+   "map": [
+    "ZCL_EXCEL_CONVERTER_RESULT_EX",
+    "ZCL_EXCEL_CONVERTER_RESULT_WD"
+   ],
+   "links": [],
+   "unsure": []
+  },
+  {
+   "id": "converter-salv-model",
+   "corpus": "abap2xlsx",
+   "target": "ZCL_EXCEL_CONVERTER_SALV_MODEL",
+   "newClass": null,
+   "why": "Named like a converter but does not implement the interface.",
+   "truth": [],
+   "unsureTruth": [],
+   "text": [
+    "ZCL_EXCEL_CONVERTER_SALV_TABLE"
+   ],
+   "map": [
+    "ZCL_EXCEL_CONVERTER_SALV_TABLE"
+   ],
+   "links": [],
+   "unsure": []
+  },
+  {
+   "id": "ole-literal",
+   "corpus": "abap2xlsx",
+   "target": "ZCL_EXCEL_OLE",
+   "newClass": null,
+   "why": "Called through a quoted class name.",
+   "truth": [
+    "ZCL_EXCEL_WORKSHEET"
+   ],
+   "unsureTruth": [],
+   "text": [
+    "ZCL_EXCEL_WORKSHEET"
+   ],
+   "map": [
+    "ZCL_EXCEL_WORKSHEET"
+   ],
+   "links": [
+    {
+     "object": "ZCL_EXCEL_WORKSHEET",
+     "reason": "CALL METHOD ('ZCL_EXCEL_OLE')=>('BIND_ALV_OLE2') calls the target through a dynamic name, and the name is the literal 'ZCL_EXCEL_OLE', which matches the target exactly.",
+     "code": "CALL METHOD ('ZCL_EXCEL_OLE')=>('BIND_ALV_OLE2') EXPORTING i_document_url = i_document_url i_xls = i_xls i_sav ...",
+     "place": "zcl_excel_worksheet.clas.abap, line 947",
+     "url": "https://github.com/abap2xlsx/abap2xlsx/blob/ec592a416f3876d96f9d815f6478cce267297d16/src/zcl_excel_worksheet.clas.abap#L947"
+    }
+   ],
+   "unsure": [
+    {
+     "object": "ZCL_EXCEL_READER_2007",
+     "reason": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class) instantiates any class into a REF TO object reference, so ZCL_EXCEL_OLE (public, final, creatable) would fit, and the name comes from the public i_use_alternate_zip parameter of load_file/load, which callers outside this code base supply and which is only checked for non-space.",
+     "code": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class).",
+     "place": "zcl_excel_reader_2007.clas.locals_imp.abap, line 102",
+     "url": "https://github.com/abap2xlsx/abap2xlsx/blob/ec592a416f3876d96f9d815f6478cce267297d16/src/zcl_excel_reader_2007.clas.locals_imp.abap#L102"
+    }
+   ]
+  },
+  {
+   "id": "number-format-metadata",
+   "corpus": "abap2xlsx",
+   "target": "ZCL_EXCEL_STYLE_NUMBER_FORMAT",
+   "newClass": null,
+   "why": "ZCL_EXCEL_WRITER_CSV uses the name to read dictionary data, not to create or call the class.",
+   "truth": [],
+   "unsureTruth": [],
+   "text": [
+    "ZCL_EXCEL_READER_2007",
+    "ZCL_EXCEL_STYLE",
+    "ZCL_EXCEL_WORKSHEET",
+    "ZCL_EXCEL_WRITER_2007",
+    "ZCL_EXCEL_WRITER_CSV"
+   ],
+   "map": [
+    "ZCL_EXCEL_READER_2007",
+    "ZCL_EXCEL_STYLE",
+    "ZCL_EXCEL_WORKSHEET",
+    "ZCL_EXCEL_WRITER_2007"
+   ],
+   "links": [],
+   "unsure": [
+    {
+     "object": "ZCL_EXCEL_READER_2007",
+     "reason": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class) can instantiate any public class, including ZCL_EXCEL_STYLE_NUMBER_FORMAT, since alternate_zip is typed REF TO object, but the name comes from the i_use_alternate_zip parameter that external callers of load_file/load supply and nothing in this code base sets it to the target.",
+     "code": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class).",
+     "place": "zcl_excel_reader_2007.clas.locals_imp.abap, line 102",
+     "url": "https://github.com/abap2xlsx/abap2xlsx/blob/ec592a416f3876d96f9d815f6478cce267297d16/src/zcl_excel_reader_2007.clas.locals_imp.abap#L102"
+    }
+   ]
+  },
+  {
+   "id": "new-handler",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_OBJECT_ZZ01",
+   "newClass": "It implements ZIF_ABAPGIT_OBJECT and handles the registered object type ZZ01.",
+   "why": "The class name is built as 'ZCL_ABAPGIT_OBJECT_' plus the four-letter object type.",
+   "truth": [
+    "ZCL_ABAPGIT_OBJECTS",
+    "ZCL_ABAPGIT_FILENAME_LOGIC",
+    "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO"
+   ],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_OBJECTS",
+     "reason": "create_object builds lv_class_name as 'ZCL_ABAPGIT_OBJECT_' + is_item-obj_type (class_name, line 381), so a ZZ01 item yields ZCL_ABAPGIT_OBJECT_ZZ01 (23 chars, valid seoclsname) and CREATE OBJECT instantiates it.",
+     "code": "CREATE OBJECT ri_obj TYPE (lv_class_name) EXPORTING is_item = is_item iv_language = io_i18n_params->ms_params- ...",
+     "place": "zcl_abapgit_objects.clas.abap, line 444",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/zcl_abapgit_objects.clas.abap#L444"
+    },
+    {
+     "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+     "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' && ls_details-obj_type (line 348) for each type in zcl_abapgit_objects=>supported_list_details( ), so the registered ZZ01 type makes this CREATE OBJECT instantiate the target.",
+     "code": "CREATE OBJECT li_object TYPE (lv_class) EXPORTING is_item = ls_item iv_language = sy-langu.",
+     "place": "zcl_abapgit_gui_page_debuginfo.clas.abap, line 364",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/ui/pages/zcl_abapgit_gui_page_debuginfo.clas.abap#L364"
+    },
+    {
+     "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+     "reason": "map_filename_to_object sets lv_class to 'ZCL_ABAPGIT_OBJECT_' && cs_item-obj_type (line 281), and a filename carrying type ZZ01 makes the CALL METHOD dispatch to the target's ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT.",
+     "code": "CALL METHOD (lv_class)=>('ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT') EXPORTING iv_item_part_of_filename = iv_ ...",
+     "place": "zcl_abapgit_filename_logic.clas.abap, line 283",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/core/zcl_abapgit_filename_logic.clas.abap#L283"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "new-comparator",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_OBJECT_DTEL_COMPAR",
+   "newClass": "It implements ZIF_ABAPGIT_COMPARATOR.",
+   "why": "Prefix plus type plus '_COMPAR'.",
+   "truth": [
+    "ZCL_ABAPGIT_OBJECTS_COMPARE"
+   ],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_OBJECTS_COMPARE",
+     "reason": "CREATE OBJECT TYPE (lv_class_name) builds the name at line 38 as 'ZCL_ABAPGIT_OBJECT_' + obj_type + '_COMPAR'; with obj_type 'DTEL' that is exactly ZCL_ABAPGIT_OBJECT_DTEL_COMPAR (30 characters, within the SEOCLSNAME limit), and the new class implements ZIF_ABAPGIT_COMPARATOR as the factory expects. The only caller, ZCL_ABAPGIT_OBJECTS_CHECK line 368, currently passes only TABL items, so this is a latent path rather than a path that runs today.",
+     "code": "CREATE OBJECT ri_comparator TYPE (lv_class_name) EXPORTING is_item = is_item.",
+     "place": "zcl_abapgit_objects_compare.clas.abap, line 46",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/core/zcl_abapgit_objects_compare.clas.abap#L46"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "new-handler-five-letters",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_OBJECT_TABLE",
+   "newClass": "It implements ZIF_ABAPGIT_OBJECT.",
+   "why": "TABLE has five letters and object types have four, so no site can build this name.",
+   "truth": [],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_OBJECTS",
+     "reason": "CREATE OBJECT ri_obj TYPE (lv_class_name) can instantiate ZCL_ABAPGIT_OBJECT_TABLE, because lv_class_name at line 430 is taken from is_metadata-class, which comes from the SERIALIZER attribute of a repository XML file (zcl_abapgit_xml.clas.abap:110) and is never validated before use.",
+     "code": "CREATE OBJECT ri_obj TYPE (lv_class_name) EXPORTING is_item = is_item iv_language = io_i18n_params->ms_params- ...",
+     "place": "zcl_abapgit_objects.clas.abap, line 444",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/zcl_abapgit_objects.clas.abap#L444"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "new-user-exit",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_USER_EXIT",
+   "newClass": "It implements ZIF_ABAPGIT_EXIT.",
+   "why": "The name is a literal held in a variable. The debug page only displays its source.",
+   "truth": [
+    "ZCL_ABAPGIT_EXIT"
+   ],
+   "unsureTruth": [],
+   "text": [
+    "ZABAPGIT",
+    "ZCL_ABAPGIT_EXIT",
+    "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO"
+   ],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_EXIT",
+     "reason": "`CREATE OBJECT gi_exit TYPE (lv_class_name)` runs with lv_class_name set to 'ZCL_ABAPGIT_USER_EXIT' at line 40 (or its \\PROGRAM=ZABAPGIT\\CLASS= form in the merged version, which resolves to the same class), so the new class is created by this name whenever not in a unit-test context.",
+     "code": "CREATE OBJECT gi_exit TYPE (lv_class_name).",
+     "place": "zcl_abapgit_exit.clas.abap, line 50",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/exits/zcl_abapgit_exit.clas.abap#L50"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "new-flow-exit",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGIT_FLOW_USER_EXIT",
+   "newClass": "It implements ZIF_ABAPGIT_FLOW_EXIT.",
+   "why": "Created through a quoted class name.",
+   "truth": [
+    "ZCL_ABAPGIT_FLOW_EXIT"
+   ],
+   "unsureTruth": [],
+   "text": [
+    "ZCL_ABAPGIT_FLOW_EXIT"
+   ],
+   "map": [
+    "ZCL_ABAPGIT_FLOW_EXIT"
+   ],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_FLOW_EXIT",
+     "reason": "CREATE OBJECT gi_exit TYPE ('ZCL_ABAPGIT_FLOW_USER_EXIT') creates the target at runtime from a literal class name, which is 27 characters and a valid global class name, and the TRY/CATCH only guards against it not existing yet.",
+     "code": "CREATE OBJECT gi_exit TYPE ('ZCL_ABAPGIT_FLOW_USER_EXIT').",
+     "place": "zcl_abapgit_flow_exit.clas.abap, line 33",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/ui/flow/zcl_abapgit_flow_exit.clas.abap#L33"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "new-manifest",
+   "corpus": "abapgit",
+   "target": "ZCL_SALES_MANIFEST",
+   "newClass": "It implements ZIF_APACK_MANIFEST.",
+   "why": "Both loop over a database list of classes that implement the manifest interface.",
+   "truth": [
+    "ZCL_ABAPGIT_APACK_HELPER",
+    "ZCL_ABAPGIT_APACK_READER"
+   ],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_APACK_HELPER",
+     "reason": "The name in `CREATE OBJECT lo_manifest_provider TYPE (ls_manifest_implementation-clsname)` comes from `get_manifest_implementations`, which selects every active CLAS in TADIR whose SEOMETAREL row implements ZIF_APACK_MANIFEST (the customer interface, line 276 of the helper), so a new ZCL_SALES_MANIFEST that implements it would be instantiated here.",
+     "code": "CREATE OBJECT lo_manifest_provider TYPE (ls_manifest_implementation-clsname).",
+     "place": "zcl_abapgit_apack_helper.clas.abap, line 247",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/apack/zcl_abapgit_apack_helper.clas.abap#L247"
+    },
+    {
+     "object": "ZCL_ABAPGIT_APACK_READER",
+     "reason": "The same `get_manifest_implementations` list feeds `CREATE OBJECT lo_manifest_provider TYPE (ls_manifest_implementation-clsname)`, so ZCL_SALES_MANIFEST would be created here when its package (devclass) matches the package or one of its subpackages.",
+     "code": "CREATE OBJECT lo_manifest_provider TYPE (ls_manifest_implementation-clsname).",
+     "place": "zcl_abapgit_apack_reader.clas.abap, line 227",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/apack/zcl_abapgit_apack_reader.clas.abap#L227"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "new-plugin",
+   "corpus": "abapgit",
+   "target": "ZCL_ABAPGITP_OBJECT_ZZ02",
+   "newClass": "It inherits from ZCL_ABAPGITP_OBJECT.",
+   "why": "Found by a database search for classes related to ZCL_ABAPGITP_OBJECT%.",
+   "truth": [
+    "ZCL_ABAPGIT_OBJECTS_BRIDGE"
+   ],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_OBJECTS_BRIDGE",
+     "reason": "initialize() runs CREATE OBJECT TYPE on every class from seometarel where refclsname LIKE 'ZCL_ABAPGITP_OBJECT%' and version = '1', and the target (inheriting from ZCL_ABAPGITP_OBJECT) matches that pattern, so the target is created here (the creation is inside a TRY/CATCH, so it is skipped if the class cannot be instantiated).",
+     "code": "CREATE OBJECT lo_plugin TYPE (lv_plugin_class).",
+     "place": "zcl_abapgit_objects_bridge.clas.abap, line 102",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/zcl_abapgit_objects_bridge.clas.abap#L102"
+    }
+   ],
+   "unsure": [
+    {
+     "object": "ZCL_ABAPGIT_OBJECTS",
+     "reason": "The class name comes from the serializer attribute in a repository's XML metadata (lines 430 and 421) with no prefix check, so a repo could set it to ZCL_ABAPGITP_OBJECT_ZZ02, but nothing in this code base shows that it does.",
+     "code": "CREATE OBJECT ri_obj TYPE (lv_class_name) EXPORTING is_item = is_item iv_language = io_i18n_params->ms_params- ...",
+     "place": "zcl_abapgit_objects.clas.abap, line 444",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/objects/zcl_abapgit_objects.clas.abap#L444"
+    }
+   ]
+  },
+  {
+   "id": "new-background",
+   "corpus": "abapgit",
+   "target": "ZCL_NIGHTLY_SYNC",
+   "newClass": "It implements ZIF_ABAPGIT_BACKGROUND.",
+   "why": "Any implementer of the interface is offered, saved and then created.",
+   "truth": [
+    "ZCL_ABAPGIT_BACKGROUND",
+    "ZCL_ABAPGIT_GUI_PAGE_SETT_BCKG"
+   ],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_ABAPGIT_BACKGROUND",
+     "reason": "CREATE OBJECT li_background TYPE (<ls_list>-method) instantiates the class named by the stored background 'method' value, which is chosen from the list of ZIF_ABAPGIT_BACKGROUND implementers, so ZCL_NIGHTLY_SYNC (17 chars, within the 30-char seoclsname limit) can be created here; creatability (public, non-abstract, default constructor) is assumed, not verified, since the class does not exist yet.",
+     "code": "CREATE OBJECT li_background TYPE (<ls_list>-method).",
+     "place": "zcl_abapgit_background.clas.abap, line 175",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/background/zcl_abapgit_background.clas.abap#L175"
+    },
+    {
+     "object": "ZCL_ABAPGIT_GUI_PAGE_SETT_BCKG",
+     "reason": "CALL METHOD (ls_per-method)=>zif_abapgit_background~get_settings calls the interface method on the method name read from persisted background settings, which can be ZCL_NIGHTLY_SYNC once it is selected, since only 'push', 'pull' and 'nothing' are excluded.",
+     "code": "CALL METHOD (ls_per-method)=>zif_abapgit_background~get_settings CHANGING ct_settings = lt_settings.",
+     "place": "zcl_abapgit_gui_page_sett_bckg.clas.abap, line 212",
+     "url": "https://github.com/abapGit/abapGit/blob/f0cc99d947dd71ff9a6935b2c235b9247c528b18/src/ui/pages/sett/zcl_abapgit_gui_page_sett_bckg.clas.abap#L212"
+    }
+   ],
+   "unsure": []
+  },
+  {
+   "id": "new-converter",
+   "corpus": "abap2xlsx",
+   "target": "ZCL_GRID_EXPORT",
+   "newClass": "It inherits from ZCL_EXCEL_CONVERTER_ALV and is not abstract.",
+   "why": "Found by listing every instantiable class that implements or inherits ZIF_EXCEL_CONVERTER.",
+   "truth": [
+    "ZCL_EXCEL_CONVERTER"
+   ],
+   "unsureTruth": [],
+   "text": [],
+   "map": [],
+   "links": [
+    {
+     "object": "ZCL_EXCEL_CONVERTER",
+     "reason": "get_alv_converters collects every instantiable subclass of the ZIF_EXCEL_CONVERTER implementer ZCL_EXCEL_CONVERTER_ALV (SEO_CLASS_GET_ALL_SUBS), so the non-abstract ZCL_GRID_EXPORT is included and CREATE OBJECT TYPE (ls_impkey-clsname) then instantiates it.",
+     "code": "CREATE OBJECT lr_implementation TYPE (ls_impkey-clsname).",
+     "place": "zcl_excel_converter.clas.abap, line 970",
+     "url": "https://github.com/abap2xlsx/abap2xlsx/blob/ec592a416f3876d96f9d815f6478cce267297d16/src/not_cloud/zcl_excel_converter.clas.abap#L970"
+    }
+   ],
+   "unsure": [
+    {
+     "object": "ZCL_EXCEL_READER_2007",
+     "reason": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class) can create ZCL_GRID_EXPORT because alternate_zip is a generic REF TO object and the value flows from the public i_use_alternate_zip parameter of the reader, which external callers supply; nothing in this code base shows what callers pass.",
+     "code": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class).",
+     "place": "zcl_excel_reader_2007.clas.locals_imp.abap, line 102",
+     "url": "https://github.com/abap2xlsx/abap2xlsx/blob/ec592a416f3876d96f9d815f6478cce267297d16/src/zcl_excel_reader_2007.clas.locals_imp.abap#L102"
+    }
+   ]
+  },
+  {
+   "id": "new-workbook-class",
+   "corpus": "abap2xlsx",
+   "target": "ZCL_SALES_WORKBOOK",
+   "newClass": "It inherits from ZCL_EXCEL.",
+   "why": "Only used if a caller passes its name to the reader. No caller in this code does.",
+   "truth": [],
+   "unsureTruth": [
+    "ZCL_EXCEL_READER_2007"
+   ],
+   "text": [],
+   "map": [],
+   "links": [],
+   "unsure": [
+    {
+     "object": "ZCL_EXCEL_READER_2007",
+     "reason": "`CREATE OBJECT r_excel TYPE (iv_zcl_excel_classname)` instantiates whatever class name the caller passes in; ZCL_SALES_WORKBOOK would fit because it inherits from ZCL_EXCEL, but nothing in this code base supplies that name or shows it is used.",
+     "code": "CREATE OBJECT r_excel TYPE (iv_zcl_excel_classname).",
+     "place": "zcl_excel_reader_2007.clas.abap, line 4407",
+     "url": "https://github.com/abap2xlsx/abap2xlsx/blob/ec592a416f3876d96f9d815f6478cce267297d16/src/zcl_excel_reader_2007.clas.abap#L4407"
+    }
+   ]
+  },
+  {
+   "id": "new-zip-class",
+   "corpus": "abap2xlsx",
+   "target": "ZCL_FAST_ZIP",
+   "newClass": "It is a ZIP library with the public methods LOAD and GET.",
+   "why": "Only used if a caller passes its name to the reader. No caller in this code does.",
+   "truth": [],
+   "unsureTruth": [
+    "ZCL_EXCEL_READER_2007"
+   ],
+   "text": [],
+   "map": [],
+   "links": [],
+   "unsure": [
+    {
+     "object": "ZCL_EXCEL_READER_2007",
+     "reason": "CREATE OBJECT ... TYPE (i_alternate_zip_class) instantiates whatever class name is passed in, and ZCL_FAST_ZIP fits because it has the LOAD and GET methods this code calls at lines 104 and 128; the name comes from the i_use_alternate_zip parameter of the public reader methods (zif_excel_reader.intf.abap lines 8 and 18), which no code in this base sets to ZCL_FAST_ZIP, so it is supplied from outside.",
+     "code": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class).",
+     "place": "zcl_excel_reader_2007.clas.locals_imp.abap, line 102",
+     "url": "https://github.com/abap2xlsx/abap2xlsx/blob/ec592a416f3876d96f9d815f6478cce267297d16/src/zcl_excel_reader_2007.clas.locals_imp.abap#L102"
+    }
+   ]
+  }
+ ]
+}

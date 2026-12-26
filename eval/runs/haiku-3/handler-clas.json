@@ -1,0 +1,37 @@
+{
+  "id": "handler-clas",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444,
+        "reason": "The name in lv_class_name comes from class_name( ) as 'ZCL_ABAPGIT_OBJECT_' followed by the object type, so an item of type CLAS creates ZCL_ABAPGIT_OBJECT_CLAS (23 chars, a valid class name), unless the environment is merged, which adds a \\PROGRAM prefix and changes the name."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 451,
+        "reason": "Same name source as line 444 (the else branch of the same CREATE OBJECT TYPE (lv_class_name) logic), so an item of type CLAS creates ZCL_ABAPGIT_OBJECT_CLAS."
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+        "line": 364,
+        "reason": "lv_class is built as 'ZCL_ABAPGIT_OBJECT_' && obj_type for every type in supported_list_details( ), which includes the standard R3TR type CLAS, so the page instantiates ZCL_ABAPGIT_OBJECT_CLAS to render its details."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 283,
+        "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' && cs_item-obj_type, and the type is derived from the file name, so a '.clas' file calls ZCL_ABAPGIT_OBJECT_CLAS=>ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT by name."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 317,
+        "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' && is_item-obj_type, so an item of type CLAS calls ZCL_ABAPGIT_OBJECT_CLAS=>ZIF_ABAPGIT_OBJECT~MAP_OBJECT_TO_FILENAME by name."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 24,
+  "seconds": 42,
+  "listPriceUsd": 0.02014922
+}

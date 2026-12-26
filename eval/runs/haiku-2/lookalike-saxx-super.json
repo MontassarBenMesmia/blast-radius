@@ -1,0 +1,11 @@
+{
+  "id": "lookalike-saxx-super",
+  "answer": {
+    "links": [],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 13,
+  "seconds": 16,
+  "listPriceUsd": 0.010127790000000001
+}

@@ -1,0 +1,37 @@
+{
+  "id": "handler-chko",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444,
+        "reason": "lv_class_name is built as 'ZCL_ABAPGIT_OBJECT_' + is_item-obj_type (class_name, line 381), so an item of type CHKO makes CREATE OBJECT TYPE create ZCL_ABAPGIT_OBJECT_CHKO (23 chars, fits seoclsname)."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 451,
+        "reason": "Same lv_class_name as line 444 (ZCL_ABAPGIT_OBJECT_ + obj type), so a CHKO item creates the target in this branch too."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 283,
+        "reason": "lv_class = 'ZCL_ABAPGIT_OBJECT_' && cs_item-obj_type, and cs_item-obj_type is derived from the file name, so a file named with type CHKO calls the target's static ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT method."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 317,
+        "reason": "lv_class = 'ZCL_ABAPGIT_OBJECT_' && is_item-obj_type, so an item of type CHKO calls the target's static ZIF_ABAPGIT_OBJECT~MAP_OBJECT_TO_FILENAME method."
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+        "line": 364,
+        "reason": "lv_class = 'ZCL_ABAPGIT_OBJECT_' && ls_details-obj_type (line 348) for each type returned by supported_list_details, so the target is instantiated if CHKO is in that list."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 16,
+  "seconds": 30,
+  "listPriceUsd": 0.013239639999999997
+}

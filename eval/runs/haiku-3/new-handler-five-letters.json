@@ -1,0 +1,22 @@
+{
+  "id": "new-handler-five-letters",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444,
+        "reason": "CREATE OBJECT ri_obj TYPE (lv_class_name) builds the name from the repository XML's serializer attribute (is_metadata-class via deserialize -> read_metadata -> zcl_abapgit_xml), which is unvalidated and can be 'ZCL_ABAPGIT_OBJECT_TABLE' (26 chars, implements ZIF_ABAPGIT_OBJECT), unless the is_merged prefix applies."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 451,
+        "reason": "The same lv_class_name, taken from is_metadata-class when no serializer-map entry exists, is used in the second CREATE OBJECT TYPE (lv_class_name) so the same repo-supplied name can create the target (again only when not is_merged)."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 29,
+  "seconds": 47,
+  "listPriceUsd": 0.020669339999999998
+}

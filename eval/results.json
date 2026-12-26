@@ -1,0 +1,177 @@
+{
+  "questions": 30,
+  "hiddenLinks": 31,
+  "methods": {
+    "Text search": {
+      "found": 3,
+      "missed": 28,
+      "invented": 6,
+      "perfect": 12
+    },
+    "Code map": {
+      "found": 2,
+      "missed": 29,
+      "invented": 0,
+      "perfect": 14
+    },
+    "Code map, every dynamic call flagged": {
+      "found": 31,
+      "missed": 0,
+      "invented": 652,
+      "perfect": 0
+    },
+    "Agent haiku-1": {
+      "found": 30,
+      "missed": 1,
+      "invented": 1,
+      "perfect": 28
+    },
+    "Agent haiku-2": {
+      "found": 30,
+      "missed": 1,
+      "invented": 1,
+      "perfect": 28
+    },
+    "Agent haiku-3": {
+      "found": 30,
+      "missed": 1,
+      "invented": 2,
+      "perfect": 27
+    }
+  },
+  "agentRuns": {
+    "haiku-1": {
+      "model": "claude-haiku-5-5",
+      "cannotTellRight": "2 of 2",
+      "cannotTellExtra": [
+        "converter-result-wd: ZCL_EXCEL_READER_2007",
+        "ole-literal: ZCL_EXCEL_READER_2007",
+        "number-format-metadata: ZCL_EXCEL_READER_2007",
+        "new-plugin: ZCL_ABAPGIT_OBJECTS",
+        "new-converter: ZCL_EXCEL_READER_2007"
+      ],
+      "citationsRejected": 0,
+      "averageSeconds": 29,
+      "listPriceUsd": 0.36
+    },
+    "haiku-2": {
+      "model": "claude-haiku-5-5",
+      "cannotTellRight": "2 of 2",
+      "cannotTellExtra": [
+        "handler-clas: ZCL_ABAPGIT_BACKGROUND",
+        "comparator-tabl: ZCL_ABAPGIT_OBJECTS",
+        "lookalike-tabl-ddl: ZCL_ABAPGIT_OBJECTS",
+        "bridge: ZCL_ABAPGIT_OBJECTS",
+        "bridge: ZCL_ABAPGIT_OBJECTS_BRIDGE",
+        "number-format-metadata: ZCL_EXCEL_READER_2007",
+        "new-handler-five-letters: ZCL_ABAPGIT_OBJECTS",
+        "new-plugin: ZCL_ABAPGIT_OBJECTS"
+      ],
+      "citationsRejected": 1,
+      "averageSeconds": 29,
+      "listPriceUsd": 0.35
+    },
+    "haiku-3": {
+      "model": "claude-haiku-5-5",
+      "cannotTellRight": "2 of 2",
+      "cannotTellExtra": [
+        "lookalike-enho-hook: ZCL_ABAPGIT_OBJECTS",
+        "bridge: ZCL_ABAPGIT_OBJECTS",
+        "bridge: ZCL_ABAPGIT_OBJECTS_BRIDGE",
+        "converter-result-wd: ZCL_EXCEL_READER_2007",
+        "converter-salv-model: ZCL_EXCEL_READER_2007",
+        "ole-literal: ZCL_EXCEL_READER_2007",
+        "number-format-metadata: ZCL_EXCEL_READER_2007",
+        "new-converter: ZCL_EXCEL_READER_2007"
+      ],
+      "citationsRejected": 0,
+      "averageSeconds": 27,
+      "listPriceUsd": 0.34
+    }
+  },
+  "mistakes": {
+    "Text search": [
+      "handler-tabl: missed 3, invented 0",
+      "handler-clas: missed 3, invented 2",
+      "handler-dtel: missed 3, invented 0",
+      "handler-chko: missed 3, invented 0",
+      "comparator-tabl: missed 1, invented 0",
+      "background-pull: missed 2, invented 0",
+      "bridge: missed 0, invented 1",
+      "version-setting: missed 1, invented 0",
+      "converter-result-wd: missed 1, invented 0",
+      "converter-alv-grid: missed 1, invented 0",
+      "number-format-metadata: missed 0, invented 1",
+      "new-handler: missed 3, invented 0",
+      "new-comparator: missed 1, invented 0",
+      "new-user-exit: missed 0, invented 2",
+      "new-manifest: missed 2, invented 0",
+      "new-plugin: missed 1, invented 0",
+      "new-background: missed 2, invented 0",
+      "new-converter: missed 1, invented 0"
+    ],
+    "Code map": [
+      "handler-tabl: missed 3, invented 0",
+      "handler-clas: missed 3, invented 0",
+      "handler-dtel: missed 3, invented 0",
+      "handler-chko: missed 3, invented 0",
+      "comparator-tabl: missed 1, invented 0",
+      "background-pull: missed 2, invented 0",
+      "version-setting: missed 1, invented 0",
+      "converter-result-wd: missed 1, invented 0",
+      "converter-alv-grid: missed 1, invented 0",
+      "new-handler: missed 3, invented 0",
+      "new-comparator: missed 1, invented 0",
+      "new-user-exit: missed 1, invented 0",
+      "new-manifest: missed 2, invented 0",
+      "new-plugin: missed 1, invented 0",
+      "new-background: missed 2, invented 0",
+      "new-converter: missed 1, invented 0"
+    ],
+    "Code map, every dynamic call flagged": [
+      "handler-tabl: missed 0, invented 30",
+      "handler-clas: missed 0, invented 30",
+      "handler-dtel: missed 0, invented 30",
+      "handler-chko: missed 0, invented 30",
+      "comparator-tabl: missed 0, invented 32",
+      "lookalike-tabl-ddl: missed 0, invented 33",
+      "lookalike-common-aff: missed 0, invented 32",
+      "lookalike-saxx-super: missed 0, invented 32",
+      "lookalike-enho-hook: missed 0, invented 33",
+      "background-pull: missed 0, invented 31",
+      "bridge: missed 0, invented 30",
+      "version-setting: missed 0, invented 31",
+      "converter-result-wd: missed 0, invented 2",
+      "converter-alv-grid: missed 0, invented 2",
+      "converter-alv-abstract: missed 0, invented 3",
+      "converter-result-abstract: missed 0, invented 3",
+      "converter-salv-model: missed 0, invented 3",
+      "ole-literal: missed 0, invented 2",
+      "number-format-metadata: missed 0, invented 1",
+      "new-handler: missed 0, invented 30",
+      "new-comparator: missed 0, invented 32",
+      "new-handler-five-letters: missed 0, invented 33",
+      "new-user-exit: missed 0, invented 32",
+      "new-flow-exit: missed 0, invented 33",
+      "new-manifest: missed 0, invented 31",
+      "new-plugin: missed 0, invented 32",
+      "new-background: missed 0, invented 31",
+      "new-converter: missed 0, invented 2",
+      "new-workbook-class: missed 0, invented 3",
+      "new-zip-class: missed 0, invented 3"
+    ],
+    "Agent haiku-1": [
+      "version-setting: missed 1, invented 0",
+      "new-handler-five-letters: missed 0, invented 1"
+    ],
+    "Agent haiku-2": [
+      "lookalike-enho-hook: missed 0, invented 1",
+      "version-setting: missed 1, invented 0"
+    ],
+    "Agent haiku-3": [
+      "version-setting: missed 1, invented 0",
+      "ole-literal: missed 0, invented 1",
+      "new-handler-five-letters: missed 0, invented 1"
+    ]
+  }
+}

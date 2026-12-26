@@ -1,0 +1,11 @@
+{
+  "id": "lookalike-common-aff",
+  "answer": {
+    "links": [],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 21,
+  "seconds": 37,
+  "listPriceUsd": 0.016465260000000002
+}

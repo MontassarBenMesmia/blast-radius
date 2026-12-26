@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blast Radius: what else breaks if you change this?</title>
+<meta name="description" content="An agent that finds hidden dependencies in ABAP code, tested on two real open-source projects.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Change one class. What else breaks?</h1>
+  <p class="lead">In ABAP, the language of SAP systems, code can choose what to run from a name built or stored at runtime. Searching the code for that name finds nothing. Blast Radius follows those hidden links and shows the line that proves each one.</p>
+
+  <label for="pick">Pick a class from a real open-source project</label>
+  <select id="pick"></select>
+  <p id="context"></p>
+  <div class="compare" aria-live="polite">
+    <section><h3>Text search</h3><div id="text"></div></section>
+    <section><h3>Direct references</h3><div id="map"></div></section>
+    <section><h3>What the agent adds</h3><div id="agent"></div></section>
+  </div>
+
+  <h2>Results on 30 questions</h2>
+  <p>The questions cover 31 hidden links in <a href="https://github.com/abapGit/abapGit">abapGit</a> and <a href="https://github.com/abap2xlsx/abap2xlsx">abap2xlsx</a>. The answers were written by reading the code and committed before the agent ran. The examples above show the first of three runs.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Table"><table>
+    <thead><tr><th>Method</th><th class="n">Hidden links found</th><th class="n">Missed</th><th class="n">False alarms</th></tr></thead>
+    <tbody>
+      <tr><td>Text search</td><td class="n">3</td><td class="n">28</td><td class="n">6</td></tr>
+      <tr><td>Direct references</td><td class="n">2</td><td class="n">29</td><td class="n">0</td></tr>
+      <tr><td>Direct references, flagging every unclear call</td><td class="n">31</td><td class="n">0</td><td class="n">652</td></tr>
+      <tr class="agent"><td>Agent, three runs</td><td class="n">30, 30, 30</td><td class="n">1, 1, 1</td><td class="n">1, 1, 2</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>What it gets wrong</h2>
+  <ul>
+    <li>All three runs missed the same link: a class named only in a project settings file.</li>
+    <li>It is sometimes too cautious. It answered "can't tell" 5 to 8 times per run where the answer key expected nothing.</li>
+    <li>Both projects are public, so the model may have seen their code in training. Private code could be harder.</li>
+    <li>It has not been tried on a live SAP system, on configuration tables or on code from a company.</li>
+  </ul>
+  <p>The <a href="https://github.com/MontassarBenMesmia/blast-radius">code, questions and every saved answer</a> are on GitHub. There is also a short <a href="pilot.html">plan for trying this with a customer</a>.</p>
+</main>
+<footer>Built by <a href="https://github.com/MontassarBenMesmia">Montassar Ben Mesmia</a> with Claude Code. An independent project, not affiliated with SAP or the two projects tested.</footer>
+<script src="page.js"></script>
+</body>
+</html>

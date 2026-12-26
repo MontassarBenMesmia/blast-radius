@@ -1,0 +1,17 @@
+{
+  "id": "new-user-exit",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_EXIT (src/exits/zcl_abapgit_exit.clas.abap)",
+        "line": 50,
+        "reason": "In get_instance, CREATE OBJECT gi_exit TYPE (lv_class_name) creates the class whose name is set to 'ZCL_ABAPGIT_USER_EXIT' at line 40 (or its program-qualified form '\\PROGRAM=...\\CLASS=ZCL_ABAPGIT_USER_EXIT' in the merged build at line 44), so the target is created by name at runtime whenever not in a test context."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 10,
+  "seconds": 14,
+  "listPriceUsd": 0.00910127
+}

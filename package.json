@@ -12,6 +12,7 @@
     "demo": "node src/cli.ts",
     "agent": "node src/run-agent.ts",
     "score": "node src/score.ts",
+    "page": "node src/page.ts",
     "check": "tsc --noEmit",
     "test": "node --test test/*.test.ts"
   },

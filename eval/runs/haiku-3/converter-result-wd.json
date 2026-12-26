@@ -1,0 +1,28 @@
+{
+  "id": "converter-result-wd",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_EXCEL_CONVERTER",
+        "line": 908,
+        "reason": "lo_if is created with TYPE (ls_types-clsname), and ls_types comes from wt_objects, which get_alv_converters fills with ZCL_EXCEL_CONVERTER_RESULT_WD because it is an instantiable subclass of ZCL_EXCEL_CONVERTER_ALV (which implements ZIF_EXCEL_CONVERTER) and its get_supported_class returns CL_SALV_WD_RESULT_DATA_TABLE."
+      },
+      {
+        "object": "ZCL_EXCEL_CONVERTER",
+        "line": 970,
+        "reason": "lr_implementation is created with TYPE (ls_impkey-clsname) for every entry in lt_all_implementations, and get_subclasses (SEO_CLASS_GET_ALL_SUBS of ZCL_EXCEL_CONVERTER_ALV) adds ZCL_EXCEL_CONVERTER_RESULT_WD since it is final, public and not abstract, so the name reaches this create."
+      }
+    ],
+    "cannotTell": [
+      {
+        "object": "ZCL_EXCEL_READER_2007 (lcl_alternate_zip_archive, locals_imp)",
+        "line": 102,
+        "reason": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class) accepts any class into a TYPE REF TO object, and RESULT_WD is instantiable, but the name is passed in from the public reader method's i_use_alternate_zip parameter (zcl_excel_reader_2007 line 379), which is supplied from outside this code base."
+      }
+    ]
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 25,
+  "seconds": 38,
+  "listPriceUsd": 0.00880058
+}

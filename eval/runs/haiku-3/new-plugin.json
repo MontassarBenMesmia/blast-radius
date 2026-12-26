@@ -1,0 +1,22 @@
+{
+  "id": "new-plugin",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS_BRIDGE",
+        "line": 102,
+        "reason": "initialize() creates each class returned by the seometarel query (refclsname LIKE 'ZCL_ABAPGITP_OBJECT%', version '1') via CREATE OBJECT TYPE (lv_plugin_class), and ZCL_ABAPGITP_OBJECT_ZZ02 inherits from ZCL_ABAPGITP_OBJECT so it matches that pattern (25 characters, within the 30-character seoclsname limit)."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS_BRIDGE",
+        "line": 63,
+        "reason": "The constructor creates mo_plugin TYPE (ls_objtype_map-plugin_class), and that plugin class comes from the same seometarel lookup, so the target is created when an item's object type maps to it."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 13,
+  "seconds": 22,
+  "listPriceUsd": 0.011313430000000001
+}

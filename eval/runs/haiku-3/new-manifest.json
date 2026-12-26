@@ -1,0 +1,22 @@
+{
+  "id": "new-manifest",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_APACK_HELPER",
+        "line": 247,
+        "reason": "The loop over get_manifest_implementations() runs CREATE OBJECT TYPE on the clsname read from SEOMETAREL/TADIR for every active CLAS that implements ZIF_APACK_MANIFEST (c_apack_interface_cust = 'ZIF_APACK_MANIFEST'), so the new class is instantiated once it is active and registered, with no package filter."
+      },
+      {
+        "object": "ZCL_ABAPGIT_APACK_READER",
+        "line": 227,
+        "reason": "The same registry lookup feeds CREATE OBJECT TYPE on ls_manifest_implementation-clsname, which selects ZCL_SALES_MANIFEST only if its DEVCLASS matches the reader's package or one of its subpackages, so the call is conditional on where the class is deployed."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 21,
+  "seconds": 35,
+  "listPriceUsd": 0.015348700000000002
+}

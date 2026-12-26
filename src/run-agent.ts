@@ -34,7 +34,7 @@ async function worker() {
     try {
       const run = await askAgent(path, model, q.target, q.newClass);
       const checked = gate(map, q.target, run.answer);
-      writeFileSync(join(outDir, `${q.id}.json`), JSON.stringify({ id: q.id, ...run, checked }, null, 2) + "\n");
+      writeFileSync(join(outDir, `${q.id}.json`), JSON.stringify({ id: q.id, ...run }, null, 2) + "\n");
       console.log(`${q.id}: ${checked.links.length} links, ${checked.cannotTell.length} can't tell, ${checked.rejected.length} rejected, ${run.seconds}s`);
     } catch (e) {
       failed++;

@@ -1,0 +1,17 @@
+{
+  "id": "new-flow-exit",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_FLOW_EXIT",
+        "line": 33,
+        "reason": "CREATE OBJECT gi_exit TYPE ('ZCL_ABAPGIT_FLOW_USER_EXIT') creates the target at runtime from a literal class name, which is 27 characters and a valid global class name, and the TRY/CATCH only guards against it not existing yet."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 8,
+  "seconds": 15,
+  "listPriceUsd": 0.00991089
+}

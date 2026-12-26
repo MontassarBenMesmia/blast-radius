@@ -1,0 +1,37 @@
+{
+  "id": "handler-chko",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444,
+        "reason": "The class name is built as 'ZCL_ABAPGIT_OBJECT_' plus the object type (class_name, line 381), and CHKO is registered as a supported type, so CREATE OBJECT TYPE (lv_class_name) can instantiate ZCL_ABAPGIT_OBJECT_CHKO."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 451,
+        "reason": "Same runtime name built from the object type via class_name, used in the second CREATE OBJECT branch, so it can also instantiate ZCL_ABAPGIT_OBJECT_CHKO."
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+        "line": 364,
+        "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' plus each type from supported_list_details, which includes CHKO, so CREATE OBJECT TYPE (lv_class) creates the target with a test item."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 283,
+        "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' plus an object type taken from a filename, so the dynamic static call ('ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT') can invoke the target's inherited method when the type is CHKO."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 317,
+        "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' plus is_item-obj_type, so the dynamic static call ('ZIF_ABAPGIT_OBJECT~MAP_OBJECT_TO_FILENAME') can invoke the target when the item type is CHKO."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 21,
+  "seconds": 36,
+  "listPriceUsd": 0.015235239999999999
+}

@@ -1,0 +1,17 @@
+{
+  "id": "comparator-tabl",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS_COMPARE",
+        "line": 46,
+        "reason": "get_comparator builds the name 'ZCL_ABAPGIT_OBJECT_' + is_item-obj_type + '_COMPAR' (line 38), so for obj_type TABL it is exactly ZCL_ABAPGIT_OBJECT_TABL_COMPAR, which implements zif_abapgit_comparator and has a constructor taking is_item, so CREATE OBJECT ri_comparator TYPE (lv_class_name) instantiates the target; the merged-build prefix at line 42 wraps the same name in \\PROGRAM=...\\CLASS=..., which still names the target."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 19,
+  "seconds": 39,
+  "listPriceUsd": 0.01587208
+}

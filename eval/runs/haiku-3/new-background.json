@@ -1,0 +1,32 @@
+{
+  "id": "new-background",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_BACKGROUND",
+        "line": 175,
+        "reason": "CREATE OBJECT TYPE (<ls_list>-method) instantiates whatever class name is stored as a background method, and the stored value can be ZCL_NIGHTLY_SYNC because list_methods (lines 111-123) collects every implementer of ZIF_ABAPGIT_BACKGROUND, which the new class would be."
+      },
+      {
+        "object": "ZCL_ABAPGIT_BACKGROUND",
+        "line": 128,
+        "reason": "CALL METHOD (<ls_method>-class)=>zif_abapgit_background~get_description runs on every class returned by list_methods, and ZCL_NIGHTLY_SYNC would be in that list as an implementer of the interface."
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_SETT_BCKG",
+        "line": 212,
+        "reason": "CALL METHOD (ls_per-method)=>zif_abapgit_background~get_settings calls the class named by the stored background method, which is ZCL_NIGHTLY_SYNC if the user selected it from the radio options built from list_methods (lines 128-132), and the only guard excludes push, pull and nothing."
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_SETT_BCKG",
+        "line": 275,
+        "reason": "CALL METHOD (ls_per-method)=>zif_abapgit_background~get_settings in save_settings calls the class named by the form-selected background method, which can be ZCL_NIGHTLY_SYNC since it is offered as an option built from list_methods (lines 128-132)."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 12,
+  "seconds": 22,
+  "listPriceUsd": 0.011714700000000002
+}

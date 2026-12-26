@@ -1,0 +1,11 @@
+{
+  "id": "lookalike-tabl-ddl",
+  "answer": {
+    "links": [],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 34,
+  "seconds": 80,
+  "listPriceUsd": 0.03141398
+}

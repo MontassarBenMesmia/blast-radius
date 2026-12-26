@@ -1,0 +1,48 @@
+{
+  "id": "handler-clas",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444,
+        "reason": "The name comes from class_name(), which builds 'ZCL_ABAPGIT_OBJECT_' plus the item type, so a CLAS item yields ZCL_ABAPGIT_OBJECT_CLAS and CREATE OBJECT TYPE instantiates the target (in the developer/merged build the name is prefixed with a program path and would not resolve)."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 451,
+        "reason": "Same lv_class_name as line 444, so the else-branch CREATE OBJECT also instantiates the target for a CLAS item."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 430,
+        "reason": "Not a call itself, but is_metadata-class is read from the serializer attribute of the repository XML (written by get_metadata as 'LCL_OBJECT_CLAS'), which is then mapped back to ZCL_ABAPGIT_OBJECT_CLAS at 435 and used for the creation at 444/451; the creation lines are the ones linked."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 283,
+        "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' plus cs_item-obj_type, which becomes CLAS for .clas files, and the static call to ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT then runs on the target, which implements that interface method."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 317,
+        "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' plus is_item-obj_type, so a CLAS item makes this static call of ZIF_ABAPGIT_OBJECT~MAP_OBJECT_TO_FILENAME run on the target."
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+        "line": 364,
+        "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' plus the obj_type from supported_list_details, which includes CLAS in this system, so CREATE OBJECT TYPE instantiates the target."
+      }
+    ],
+    "cannotTell": [
+      {
+        "object": "ZCL_ABAPGIT_BACKGROUND",
+        "line": 175,
+        "reason": "CREATE OBJECT TYPE (<ls_list>-method) takes a name from stored background-job settings that come from outside this code base, the target is creatable, and nothing here shows that name is set to ZCL_ABAPGIT_OBJECT_CLAS."
+      }
+    ]
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 31,
+  "seconds": 70,
+  "listPriceUsd": 0.02404054
+}

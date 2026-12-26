@@ -1,0 +1,17 @@
+{
+  "id": "ole-literal",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_EXCEL_WORKSHEET",
+        "line": 947,
+        "reason": "The dynamic call CALL METHOD ('ZCL_EXCEL_OLE')=>('BIND_ALV_OLE2') spells the target's name as a string literal and calls its existing public static method BIND_ALV_OLE2."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 16,
+  "seconds": 18,
+  "listPriceUsd": 0.00418358
+}

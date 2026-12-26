@@ -1,0 +1,22 @@
+{
+  "id": "new-workbook-class",
+  "answer": {
+    "links": [],
+    "cannotTell": [
+      {
+        "object": "ZCL_EXCEL_READER_2007 (src/zcl_excel_reader_2007.clas.abap)",
+        "line": 4407,
+        "reason": "CREATE OBJECT r_excel TYPE (iv_zcl_excel_classname) instantiates any class named by the public parameter iv_zcl_excel_classname of ZIF_EXCEL_READER load_file/load, which must be a ZCL_EXCEL subclass to fit the returned type, and no code in this base passes that parameter, so an external caller could supply ZCL_SALES_WORKBOOK."
+      },
+      {
+        "object": "ZCL_EXCEL_READER_2007 local class lcl_alternate_zip_archive (src/zcl_excel_reader_2007.clas.locals_imp.abap)",
+        "line": 102,
+        "reason": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class) creates any class named by i_use_alternate_zip (passed through create_zip_archive from the public reader interface), because alternate_zip is a generic REF TO object, so an external caller could make it create ZCL_SALES_WORKBOOK before the subsequent LOAD call fails and is caught."
+      }
+    ]
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 23,
+  "seconds": 29,
+  "listPriceUsd": 0.0077104
+}

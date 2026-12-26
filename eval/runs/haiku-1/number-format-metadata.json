@@ -1,0 +1,17 @@
+{
+  "id": "number-format-metadata",
+  "answer": {
+    "links": [],
+    "cannotTell": [
+      {
+        "object": "ZCL_EXCEL_READER_2007",
+        "line": 102,
+        "reason": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class) can instantiate any public class, including ZCL_EXCEL_STYLE_NUMBER_FORMAT, since alternate_zip is typed REF TO object, but the name comes from the i_use_alternate_zip parameter that external callers of load_file/load supply and nothing in this code base sets it to the target."
+      }
+    ]
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 17,
+  "seconds": 24,
+  "listPriceUsd": 0.006630310000000001
+}

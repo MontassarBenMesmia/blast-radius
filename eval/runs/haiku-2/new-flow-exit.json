@@ -1,0 +1,17 @@
+{
+  "id": "new-flow-exit",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_FLOW_EXIT",
+        "line": 33,
+        "reason": "CREATE OBJECT gi_exit TYPE ('ZCL_ABAPGIT_FLOW_USER_EXIT') instantiates the target by a dynamic type name; the name is a constant 26-character string within the 30-character class-name limit, and the target implements ZIF_ABAPGIT_FLOW_EXIT, which matches the gi_exit reference type."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 9,
+  "seconds": 17,
+  "listPriceUsd": 0.00912161
+}

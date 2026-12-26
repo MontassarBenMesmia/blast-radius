@@ -1,0 +1,11 @@
+{
+  "id": "converter-salv-model",
+  "answer": {
+    "links": [],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 15,
+  "seconds": 19,
+  "listPriceUsd": 0.004344580000000001
+}

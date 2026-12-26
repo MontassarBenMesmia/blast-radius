@@ -1,0 +1,17 @@
+{
+  "id": "new-zip-class",
+  "answer": {
+    "links": [],
+    "cannotTell": [
+      {
+        "object": "ZCL_EXCEL_READER_2007 (locals_imp include, lcl_alternate_zip_archive constructor)",
+        "line": 102,
+        "reason": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class) instantiates whatever class name the caller passes in i_use_alternate_zip, which comes from outside this code base (public read/load parameter, default space); ZCL_FAST_ZIP would fit because the next lines call its LOAD and GET methods by name, but nothing in the code base or settings sets or mentions that name, and the class does not exist yet."
+      }
+    ]
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 15,
+  "seconds": 22,
+  "listPriceUsd": 0.0045763900000000005
+}

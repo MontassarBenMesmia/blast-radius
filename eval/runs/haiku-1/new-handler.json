@@ -1,0 +1,37 @@
+{
+  "id": "new-handler",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444,
+        "reason": "create_object builds lv_class_name as 'ZCL_ABAPGIT_OBJECT_' + is_item-obj_type (class_name, line 381), so a ZZ01 item yields ZCL_ABAPGIT_OBJECT_ZZ01 (23 chars, valid seoclsname) and CREATE OBJECT instantiates it."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 451,
+        "reason": "Same create_object name derivation as line 444 for the path without io_files/io_i18n_params, so ZZ01 items also instantiate ZCL_ABAPGIT_OBJECT_ZZ01 here."
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+        "line": 364,
+        "reason": "lv_class is 'ZCL_ABAPGIT_OBJECT_' && ls_details-obj_type (line 348) for each type in zcl_abapgit_objects=>supported_list_details( ), so the registered ZZ01 type makes this CREATE OBJECT instantiate the target."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 283,
+        "reason": "map_filename_to_object sets lv_class to 'ZCL_ABAPGIT_OBJECT_' && cs_item-obj_type (line 281), and a filename carrying type ZZ01 makes the CALL METHOD dispatch to the target's ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 317,
+        "reason": "map_object_to_filename sets lv_class to 'ZCL_ABAPGIT_OBJECT_' && is_item-obj_type (line 315), so a ZZ01 item calls the target's ZIF_ABAPGIT_OBJECT~MAP_OBJECT_TO_FILENAME."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 22,
+  "seconds": 45,
+  "listPriceUsd": 0.01996331
+}

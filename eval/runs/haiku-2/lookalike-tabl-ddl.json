@@ -1,0 +1,22 @@
+{
+  "id": "lookalike-tabl-ddl",
+  "answer": {
+    "links": [],
+    "cannotTell": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444,
+        "reason": "create_object builds lv_class_name from the class attribute of the repository's XML metadata (read from remote git files at line 738, passed as is_metadata at line 748, copied at line 430), and CREATE OBJECT TYPE then instantiates whatever name that file supplies, so ZCL_ABAPGIT_OBJECT_TABL_DDL (a valid 27-character class name) could be named there, but nothing in this code base shows a repository actually contains it."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 451,
+        "reason": "The second CREATE OBJECT TYPE (lv_class_name) in create_object uses the same externally supplied metadata class name when no file/i18n parameters are passed, so the same possibility applies."
+      }
+    ]
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 19,
+  "seconds": 34,
+  "listPriceUsd": 0.015012160000000002
+}

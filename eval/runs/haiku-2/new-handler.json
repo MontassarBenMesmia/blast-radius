@@ -1,0 +1,37 @@
+{
+  "id": "new-handler",
+  "answer": {
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444,
+        "reason": "CREATE OBJECT ri_obj TYPE (lv_class_name) uses the name from class_name(), which is 'ZCL_ABAPGIT_OBJECT_' plus the item's obj_type, so obj_type ZZ01 yields ZCL_ABAPGIT_OBJECT_ZZ01 (23 chars, within the 30-char limit)."
+      },
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 451,
+        "reason": "Same fallback as line 444 (no files/i18n params): CREATE OBJECT ri_obj TYPE (lv_class_name) builds ZCL_ABAPGIT_OBJECT_ZZ01 from obj_type ZZ01."
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+        "line": 364,
+        "reason": "lv_class = 'ZCL_ABAPGIT_OBJECT_' && ls_details-obj_type is built for every type returned by supported_list (all R3TR types from TR_OBJECT_TABLE), so the registered type ZZ01 produces ZCL_ABAPGIT_OBJECT_ZZ01 and CREATE OBJECT li_object TYPE (lv_class) instantiates it."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 283,
+        "reason": "lv_class = 'ZCL_ABAPGIT_OBJECT_' && cs_item-obj_type is built from the object type parsed out of a repo file name, so a file tagged with ZZ01 makes CALL METHOD (lv_class)=>('ZIF_ABAPGIT_OBJECT~MAP_FILENAME_TO_OBJECT') call the target's static method."
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 317,
+        "reason": "lv_class = 'ZCL_ABAPGIT_OBJECT_' && is_item-obj_type builds ZCL_ABAPGIT_OBJECT_ZZ01 for a ZZ01 item, and CALL METHOD (lv_class)=>('ZIF_ABAPGIT_OBJECT~MAP_OBJECT_TO_FILENAME') calls the target's static method."
+      }
+    ],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 20,
+  "seconds": 36,
+  "listPriceUsd": 0.016834790000000002
+}

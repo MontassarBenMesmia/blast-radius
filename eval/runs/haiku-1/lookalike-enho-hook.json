@@ -1,0 +1,11 @@
+{
+  "id": "lookalike-enho-hook",
+  "answer": {
+    "links": [],
+    "cannotTell": []
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 22,
+  "seconds": 35,
+  "listPriceUsd": 0.017294580000000004
+}

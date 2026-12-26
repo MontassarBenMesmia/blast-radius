@@ -1,0 +1,17 @@
+{
+  "id": "number-format-metadata",
+  "answer": {
+    "links": [],
+    "cannotTell": [
+      {
+        "object": "ZCL_EXCEL_READER_2007 (locals_imp, lcl_alternate_zip_archive constructor)",
+        "line": 102,
+        "reason": "CREATE OBJECT alternate_zip TYPE (i_alternate_zip_class) creates whatever class name arrives in i_use_alternate_zip, which is a public clike parameter of ZIF_EXCEL_READER load_file/load supplied by external callers, and nothing in this code base sets or restricts it, so ZCL_EXCEL_STYLE_NUMBER_FORMAT could be passed and instantiated (the target has no inheritance and is CREATE PUBLIC, so it is instantiable)."
+      }
+    ]
+  },
+  "model": "claude-haiku-5-5",
+  "turns": 16,
+  "seconds": 23,
+  "listPriceUsd": 0.006256240000000001
+}
