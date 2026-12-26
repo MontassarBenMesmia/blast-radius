@@ -1,0 +1,27 @@
+{
+  "name": "blast-radius",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finds which ABAP objects depend on another one, including links hidden behind names chosen at runtime.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "fetch": "node src/fetch.ts",
+    "demo": "node src/cli.ts",
+    "agent": "node src/run-agent.ts",
+    "score": "node src/score.ts",
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@abaplint/core": "^2.120.154",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}

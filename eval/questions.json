@@ -1,0 +1,405 @@
+[
+  {
+    "id": "handler-tabl",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_OBJECT_TABL",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 283
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+        "line": 364
+      }
+    ],
+    "cannotTell": [],
+    "why": "The class name is built as 'ZCL_ABAPGIT_OBJECT_' plus the four-letter object type."
+  },
+  {
+    "id": "handler-clas",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_OBJECT_CLAS",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 283
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+        "line": 364
+      }
+    ],
+    "cannotTell": [],
+    "why": "The class name is built as 'ZCL_ABAPGIT_OBJECT_' plus the four-letter object type. ZCL_ABAPGIT_SERVICES_REPO only compares the name as text."
+  },
+  {
+    "id": "handler-dtel",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_OBJECT_DTEL",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 283
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+        "line": 364
+      }
+    ],
+    "cannotTell": [],
+    "why": "The class name is built as 'ZCL_ABAPGIT_OBJECT_' plus the four-letter object type."
+  },
+  {
+    "id": "handler-chko",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_OBJECT_CHKO",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 283
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+        "line": 364
+      }
+    ],
+    "cannotTell": [],
+    "why": "The class name is built as 'ZCL_ABAPGIT_OBJECT_' plus the four-letter object type."
+  },
+  {
+    "id": "comparator-tabl",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_OBJECT_TABL_COMPAR",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS_COMPARE",
+        "line": 46
+      }
+    ],
+    "cannotTell": [],
+    "why": "Prefix plus type plus '_COMPAR'. The handler sites add four letters only."
+  },
+  {
+    "id": "lookalike-tabl-ddl",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_OBJECT_TABL_DDL",
+    "links": [],
+    "cannotTell": [],
+    "why": "Looks like a handler, but TABL_DDL is not a four-letter type."
+  },
+  {
+    "id": "lookalike-common-aff",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_OBJECT_COMMON_AFF",
+    "links": [],
+    "cannotTell": [],
+    "why": "Abstract parent class. The name cannot be built from a four-letter type."
+  },
+  {
+    "id": "lookalike-saxx-super",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_OBJECT_SAXX_SUPER",
+    "links": [],
+    "cannotTell": [],
+    "why": "Abstract parent class. It contains dynamic calls but is not the target of one."
+  },
+  {
+    "id": "lookalike-enho-hook",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_OBJECT_ENHO_HOOK",
+    "links": [],
+    "cannotTell": [],
+    "why": "Created by ordinary code only."
+  },
+  {
+    "id": "background-pull",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_BACKGROUND_PULL",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_BACKGROUND",
+        "line": 175
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_SETT_BCKG",
+        "line": 212
+      }
+    ],
+    "cannotTell": [],
+    "why": "Found as an implementer of ZIF_ABAPGIT_BACKGROUND, saved as a setting, then created by name."
+  },
+  {
+    "id": "bridge",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_OBJECTS_BRIDGE",
+    "links": [],
+    "cannotTell": [],
+    "why": "Created by ordinary code only."
+  },
+  {
+    "id": "version-setting",
+    "corpus": "abapgit",
+    "target": "ZIF_ABAPGIT_VERSION",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_VERSION",
+        "line": 215
+      }
+    ],
+    "cannotTell": [],
+    "why": "Named in .abapgit.xml as VERSION_CONSTANT."
+  },
+  {
+    "id": "converter-result-wd",
+    "corpus": "abap2xlsx",
+    "target": "ZCL_EXCEL_CONVERTER_RESULT_WD",
+    "links": [
+      {
+        "object": "ZCL_EXCEL_CONVERTER",
+        "line": 970
+      }
+    ],
+    "cannotTell": [],
+    "why": "Found by listing every instantiable class that implements or inherits ZIF_EXCEL_CONVERTER."
+  },
+  {
+    "id": "converter-alv-grid",
+    "corpus": "abap2xlsx",
+    "target": "ZCL_EXCEL_CONVERTER_ALV_GRID",
+    "links": [
+      {
+        "object": "ZCL_EXCEL_CONVERTER",
+        "line": 970
+      }
+    ],
+    "cannotTell": [],
+    "why": "Found by listing every instantiable class that implements or inherits ZIF_EXCEL_CONVERTER."
+  },
+  {
+    "id": "converter-alv-abstract",
+    "corpus": "abap2xlsx",
+    "target": "ZCL_EXCEL_CONVERTER_ALV",
+    "links": [],
+    "cannotTell": [],
+    "why": "Abstract, so the list skips it."
+  },
+  {
+    "id": "converter-result-abstract",
+    "corpus": "abap2xlsx",
+    "target": "ZCL_EXCEL_CONVERTER_RESULT",
+    "links": [],
+    "cannotTell": [],
+    "why": "Abstract, so the list skips it."
+  },
+  {
+    "id": "converter-salv-model",
+    "corpus": "abap2xlsx",
+    "target": "ZCL_EXCEL_CONVERTER_SALV_MODEL",
+    "links": [],
+    "cannotTell": [],
+    "why": "Named like a converter but does not implement the interface."
+  },
+  {
+    "id": "ole-literal",
+    "corpus": "abap2xlsx",
+    "target": "ZCL_EXCEL_OLE",
+    "links": [
+      {
+        "object": "ZCL_EXCEL_WORKSHEET",
+        "line": 947
+      }
+    ],
+    "cannotTell": [],
+    "why": "Called through a quoted class name."
+  },
+  {
+    "id": "number-format-metadata",
+    "corpus": "abap2xlsx",
+    "target": "ZCL_EXCEL_STYLE_NUMBER_FORMAT",
+    "links": [],
+    "cannotTell": [],
+    "why": "ZCL_EXCEL_WRITER_CSV uses the name to read dictionary data, not to create or call the class."
+  },
+  {
+    "id": "new-handler",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_OBJECT_ZZ01",
+    "newClass": "It implements ZIF_ABAPGIT_OBJECT and handles the registered object type ZZ01.",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS",
+        "line": 444
+      },
+      {
+        "object": "ZCL_ABAPGIT_FILENAME_LOGIC",
+        "line": 283
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_DEBUGINFO",
+        "line": 364
+      }
+    ],
+    "cannotTell": [],
+    "why": "The class name is built as 'ZCL_ABAPGIT_OBJECT_' plus the four-letter object type."
+  },
+  {
+    "id": "new-comparator",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_OBJECT_DTEL_COMPAR",
+    "newClass": "It implements ZIF_ABAPGIT_COMPARATOR.",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS_COMPARE",
+        "line": 46
+      }
+    ],
+    "cannotTell": [],
+    "why": "Prefix plus type plus '_COMPAR'."
+  },
+  {
+    "id": "new-handler-five-letters",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_OBJECT_TABLE",
+    "newClass": "It implements ZIF_ABAPGIT_OBJECT.",
+    "links": [],
+    "cannotTell": [],
+    "why": "TABLE has five letters and object types have four, so no site can build this name."
+  },
+  {
+    "id": "new-user-exit",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_USER_EXIT",
+    "newClass": "It implements ZIF_ABAPGIT_EXIT.",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_EXIT",
+        "line": 50
+      }
+    ],
+    "cannotTell": [],
+    "why": "The name is a literal held in a variable. The debug page only displays its source."
+  },
+  {
+    "id": "new-flow-exit",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGIT_FLOW_USER_EXIT",
+    "newClass": "It implements ZIF_ABAPGIT_FLOW_EXIT.",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_FLOW_EXIT",
+        "line": 33
+      }
+    ],
+    "cannotTell": [],
+    "why": "Created through a quoted class name."
+  },
+  {
+    "id": "new-manifest",
+    "corpus": "abapgit",
+    "target": "ZCL_SALES_MANIFEST",
+    "newClass": "It implements ZIF_APACK_MANIFEST.",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_APACK_HELPER",
+        "line": 247
+      },
+      {
+        "object": "ZCL_ABAPGIT_APACK_READER",
+        "line": 227
+      }
+    ],
+    "cannotTell": [],
+    "why": "Both loop over a database list of classes that implement the manifest interface."
+  },
+  {
+    "id": "new-plugin",
+    "corpus": "abapgit",
+    "target": "ZCL_ABAPGITP_OBJECT_ZZ02",
+    "newClass": "It inherits from ZCL_ABAPGITP_OBJECT.",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_OBJECTS_BRIDGE",
+        "line": 102
+      }
+    ],
+    "cannotTell": [],
+    "why": "Found by a database search for classes related to ZCL_ABAPGITP_OBJECT%."
+  },
+  {
+    "id": "new-background",
+    "corpus": "abapgit",
+    "target": "ZCL_NIGHTLY_SYNC",
+    "newClass": "It implements ZIF_ABAPGIT_BACKGROUND.",
+    "links": [
+      {
+        "object": "ZCL_ABAPGIT_BACKGROUND",
+        "line": 175
+      },
+      {
+        "object": "ZCL_ABAPGIT_GUI_PAGE_SETT_BCKG",
+        "line": 212
+      }
+    ],
+    "cannotTell": [],
+    "why": "Any implementer of the interface is offered, saved and then created."
+  },
+  {
+    "id": "new-converter",
+    "corpus": "abap2xlsx",
+    "target": "ZCL_GRID_EXPORT",
+    "newClass": "It inherits from ZCL_EXCEL_CONVERTER_ALV and is not abstract.",
+    "links": [
+      {
+        "object": "ZCL_EXCEL_CONVERTER",
+        "line": 970
+      }
+    ],
+    "cannotTell": [],
+    "why": "Found by listing every instantiable class that implements or inherits ZIF_EXCEL_CONVERTER."
+  },
+  {
+    "id": "new-workbook-class",
+    "corpus": "abap2xlsx",
+    "target": "ZCL_SALES_WORKBOOK",
+    "newClass": "It inherits from ZCL_EXCEL.",
+    "links": [],
+    "cannotTell": [
+      {
+        "object": "ZCL_EXCEL_READER_2007",
+        "line": 4407
+      }
+    ],
+    "why": "Only used if a caller passes its name to the reader. No caller in this code does."
+  },
+  {
+    "id": "new-zip-class",
+    "corpus": "abap2xlsx",
+    "target": "ZCL_FAST_ZIP",
+    "newClass": "It is a ZIP library with the public methods LOAD and GET.",
+    "links": [],
+    "cannotTell": [
+      {
+        "object": "ZCL_EXCEL_READER_2007",
+        "line": 102
+      }
+    ],
+    "why": "Only used if a caller passes its name to the reader. No caller in this code does."
+  }
+]

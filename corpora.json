@@ -1,0 +1,4 @@
+{
+  "abapgit": { "url": "https://github.com/abapGit/abapGit", "commit": "f0cc99d947dd71ff9a6935b2c235b9247c528b18" },
+  "abap2xlsx": { "url": "https://github.com/abap2xlsx/abap2xlsx", "commit": "ec592a416f3876d96f9d815f6478cce267297d16" }
+}
